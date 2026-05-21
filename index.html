@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر زرتيك - Zartek Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>متجر زرتيك</span>
+            </div>
+            <nav class="nav">
+                <button class="btn-home" onclick="showHome()">
+                    <i class="fas fa-home"></i>
+                </button>
+            </nav>
+            <div class="auth-section">
+                <button class="btn-cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div class="user-menu">
+                    <button class="btn-user" onclick="toggleUserMenu()">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <button onclick="showLoginModal()" class="dropdown-item">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>دخول / تسجيل</span>
+                        </button>
+                        <button onclick="showAdminPanel()" class="dropdown-item" id="adminBtn" style="display:none;">
+                            <i class="fas fa-cog"></i>
+                            <span>لوحة التحكم</span>
+                        </button>
+                        <button onclick="logout()" class="dropdown-item" id="logoutBtn" style="display:none;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>تسجيل الخروج</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="banner-container" id="bannerContainer">
+                    <!-- Dynamic banner -->
+                </div>
+            </div>
+
+            <!-- Featured Section -->
+            <section class="featured-section">
+                <h2>
+                    <i class="fas fa-star"></i>
+                    المنتجات المميزة
+                </h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Suggestions Section -->
+            <section class="suggestions-section" id="suggestionsSection" style="display:none;">
+                <h2>
+                    <i class="fas fa-lightbulb"></i>
+                    منتجات مشابهة
+                </h2>
+                <div class="products-grid" id="suggestionsGrid">
+                    <!-- Suggestions will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Trust Section -->
+            <section class="trust-section">
+                <div class="trust-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>موثوقين 100%</h3>
+                <p>متجر معتمد وآمن</p>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-section">
+                <h2>
+                    <i class="fas fa-comments"></i>
+                    تواصل معنا
+                </h2>
+                <a href="https://wa.me/966545988301" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+966 54 598 8301</span>
+                </a>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>
+                    <i class="fas fa-copyright"></i>
+                    حقوق متجر زرتيك 2026
+                </p>
+            </footer>
+        </section>
+
+        <!-- Product Detail Section -->
+        <section id="productDetailSection" class="section">
+            <button class="btn-back" onclick="showHome()">
+                <i class="fas fa-arrow-right"></i> العودة
+            </button>
+            <div class="product-detail-container" id="productDetailContainer">
+                <!-- Product detail will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="adminSection" class="section">
+            <div class="admin-container">
+                <h1>
+                    <i class="fas fa-cog"></i>
+                    لوحة التحكم
+                </h1>
+                
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="switchAdminTab('add-product')">
+                        <i class="fas fa-plus"></i> إضافة منتج
+                    </button>
+                    <button class="tab-btn" onclick="switchAdminTab('manage-products')">
+                        <i class="fas fa-list"></i> إدارة المنتجات
+                    </button>
+                    <button class="tab-btn" onclick="switchAdminTab('discount-codes')">
+                        <i class="fas fa-percent"></i> أكواد الخصم
+                    </button>
+                    <button class="tab-btn" onclick="switchAdminTab('orders')">
+                        <i class="fas fa-receipt"></i> الطلبات
+                    </button>
+                    <button class="tab-btn" onclick="switchAdminTab('banners')">
+                        <i class="fas fa-images"></i> البنرات
+                    </button>
+                </div>
+
+                <!-- Add Product Tab -->
+                <div id="add-product" class="admin-tab-content active">
+                    <h2>إضافة منتج جديد</h2>
+                    <form id="addProductForm" onsubmit="addProduct(event)">
+                        <div class="form-group">
+                            <label>اسم المنتج</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف</label>
+                            <textarea id="productDescription" rows="4" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>السعر الأصلي</label>
+                                <input type="number" id="productPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>السعر بعد العرض (اختياري)</label>
+                                <input type="number" id="productDiscountedPrice" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع العرض</label>
+                            <select id="offerType">
+                                <option value="none">بدون عرض</option>
+                                <option value="special">عرض خاص</option>
+                                <option value="custom">عرض مخصص</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="customOfferGroup" style="display:none;">
+                            <label>تفاصيل العرض</label>
+                            <input type="text" id="customOfferText">
+                        </div>
+                        <div class="form-group">
+                            <label>صورة المنتج</label>
+                            <input type="file" id="productImage" accept="image/*" required>
+                            <small>اختر صورة من جهازك</small>
+                        </div>
+                        <div class="form-group">
+                            <label>الفيديو (اختياري)</label>
+                            <input type="file" id="productVideo" accept="video/*">
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> إضافة المنتج
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Manage Products Tab -->
+                <div id="manage-products" class="admin-tab-content">
+                    <h2>إدارة المنتجات</h2>
+                    <div class="products-list" id="productsList">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Discount Codes Tab -->
+                <div id="discount-codes" class="admin-tab-content">
+                    <h2>أكواد الخصم</h2>
+                    <form id="addDiscountForm" onsubmit="addDiscount(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>كود الخصم</label>
+                                <input type="text" id="discountCode" required placeholder="مثال: SAVE10">
+                            </div>
+                            <div class="form-group">
+                                <label>نسبة الخصم (%)</label>
+                                <input type="number" id="discountPercent" min="1" max="100" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-plus"></i> إضافة كود
+                        </button>
+                    </form>
+                    <div class="discount-list" id="discountList">
+                        <!-- Discounts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders" class="admin-tab-content">
+                    <h2>الطلبات</h2>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Banners Tab -->
+                <div id="banners" class="admin-tab-content">
+                    <h2>إدارة البنرات</h2>
+                    <form id="addBannerForm" onsubmit="addBanner(event)">
+                        <div class="form-group">
+                            <label>صورة البنر</label>
+                            <input type="file" id="bannerImage" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط البنر (اختياري)</label>
+                            <input type="url" id="bannerLink">
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-plus"></i> إضافة بنر
+                        </button>
+                    </form>
+                    <div class="banners-list" id="bannersList">
+                        <!-- Banners will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>
+                <i class="fas fa-shopping-cart"></i>
+                سلة التسوق
+            </h2>
+            <button class="btn-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="discount-input">
+                <input type="text" id="discountCodeInput" placeholder="كود الخصم">
+                <button onclick="applyDiscount()">
+                    <i class="fas fa-check"></i>
+                </button>
+            </div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>الإجمالي:</span>
+                    <span id="cartTotal">0 ر.س</span>
+                </div>
+                <div class="total-row discount" id="discountDisplay" style="display:none;">
+                    <span>الخصم:</span>
+                    <span id="discountAmount">0 ر.س</span>
+                </div>
+                <div class="total-row final">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="finalTotal">0 ر.س</span>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                <i class="fas fa-credit-card"></i>
+                إتمام الطلب
+            </button>
+        </div>
+    </aside>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>
+                <i class="fas fa-user"></i>
+                دخول / تسجيل
+            </h2>
+            
+            <!-- Login Tabs -->
+            <div class="login-tabs">
+                <button class="login-tab-btn active" onclick="switchLoginTab('customer')">
+                    <i class="fas fa-user-friends"></i>
+                    عميل
+                </button>
+                <button class="login-tab-btn" onclick="switchLoginTab('admin')">
+                    <i class="fas fa-shield-alt"></i>
+                    مسؤول
+                </button>
+                <button class="login-tab-btn" onclick="switchLoginTab('social')">
+                    <i class="fas fa-share-alt"></i>
+                    الحسابات الأخرى
+                </button>
+            </div>
+
+            <!-- Customer Login -->
+            <div id="customer-login" class="login-tab active">
+                <form onsubmit="customerLogin(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <button type="submit" class="btn-submit">إرسال كود التحقق</button>
+                </form>
+                <div id="verificationStep" style="display:none;">
+                    <h3>أدخل كود التحقق</h3>
+                    <div class="verification-inputs">
+                        <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this)" id="code1">
+                        <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this)" id="code2">
+                        <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this)" id="code3">
+                        <input type="text" class="code-input" maxlength="1" onkeyup="moveToNext(this)" id="code4">
+                    </div>
+                    <button class="btn-submit" onclick="verifyCode()">تحقق</button>
+                </div>
+            </div>
+
+            <!-- Admin Login -->
+            <div id="admin-login" class="login-tab">
+                <form onsubmit="adminLogin(event)">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" id="adminUsername" required placeholder="فانتو">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="adminPassword" required placeholder="فانتو">
+                    </div>
+                    <button type="submit" class="btn-submit">دخول</button>
+                </form>
+            </div>
+
+            <!-- Social Login -->
+            <div id="social-login" class="login-tab">
+                <button class="btn-social google" onclick="loginWithGoogle()">
+                    <i class="fab fa-google"></i>
+                    دخول مع Google
+                </button>
+                <button class="btn-social apple" onclick="loginWithApple()">
+                    <i class="fab fa-apple"></i>
+                    دخول مع Apple
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeCheckoutModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="checkout-content" id="checkoutContent">
+                <!-- Checkout steps will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
